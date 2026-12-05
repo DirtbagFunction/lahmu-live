@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lahmu ✦ Studio</title>
+<meta name="description" content="Lahmu: a shy mint-haired goat boy who makes cute art and builds weird things in the workshop. All the links in one place.">
+<meta property="og:title" content="Lahmu ✦ Studio">
+<meta property="og:description" content="shy goat boy 🐐 cute art + weird builds in the workshop. find me everywhere ✦">
+<meta property="og:image" content="https://lahmu.live/assets/og.png">
+<meta property="og:url" content="https://lahmu.live/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#d7f3e6">
+<link rel="icon" href="assets/mark.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --mint:#7fdcc4; --mint-d:#2f9c82; --mint-l:#d7f3e6; --pink:#f4a6cd; --pink-d:#d96aa3; --cream:#fbeedd;
+  --brown:#5a3a26; --brown-l:#8a6a55; --gold:#f5c66b; --card:#ffffff; --night:#1a2332; --night2:#0f1726;
+  --shadow:0 10px 30px -12px rgba(90,58,38,.28), 0 2px 0 rgba(90,58,38,.06);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--cream)}
+body{margin:0;min-height:100vh;color:var(--brown);font:16px/1.55 Nunito,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(180deg,var(--mint-l) 0%,#e9f6ee 45%,var(--cream) 100%);overflow-x:hidden}
+a{color:inherit}
+img{display:block;max-width:100%}
+.sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.sky i{position:absolute;font-style:normal;line-height:1;animation:twinkle 4s ease-in-out infinite;opacity:.0}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.6) rotate(0)}50%{opacity:.9;transform:scale(1) rotate(20deg)}}
+.page{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:22px 16px 40px;display:grid;gap:22px}
+@media(min-width:900px){.page{grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:36px;padding:40px 28px 56px;align-items:start}.left{position:sticky;top:28px}}
+
+/* profile card */
+.profile{background:var(--card);border-radius:28px;box-shadow:var(--shadow);overflow:hidden;border:3px solid #fff}
+.banner{height:120px;background:linear-gradient(120deg,var(--mint-l),#f6e3ee 60%,var(--cream));position:relative;overflow:hidden}
+.banner b{position:absolute;font-weight:400;color:var(--pink);animation:twinkle 3.2s ease-in-out infinite}
+.who{padding:0 22px 22px;text-align:center;margin-top:-74px;position:relative}
+.avatar{width:148px;height:auto;margin:0 auto;filter:drop-shadow(0 8px 14px rgba(90,58,38,.25));animation:bob 3.6s ease-in-out infinite;transform-origin:50% 90%;cursor:pointer}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
+.avatar.boop{animation:boop .5s ease}
+@keyframes boop{0%{transform:scale(1)}30%{transform:scale(1.12,.9)}60%{transform:scale(.95,1.06)}100%{transform:scale(1)}}
+h1{margin:10px 0 0;font:700 40px/1.05 Fredoka,Nunito,sans-serif;color:var(--brown);letter-spacing:.01em}
+h1 .spark{color:var(--gold);display:inline-block;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.handle{margin:4px 0 0;font:700 15px Nunito,sans-serif;color:var(--mint-d)}
+.bio{margin:12px auto 0;max-width:380px;font-size:16.5px;color:var(--brown-l)}
+.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:14px}
+.tags span{font:700 12.5px Nunito,sans-serif;padding:5px 10px;border-radius:999px;background:var(--mint-l);color:var(--mint-d)}
+.tags span:nth-child(2){background:#fbe4ef;color:var(--pink-d)}
+.tags span:nth-child(3){background:#fcf0d6;color:#a8781f}
+.bubble{position:relative;margin:18px auto 0;max-width:330px;background:var(--night);color:#e9fff8;border-radius:18px;padding:12px 16px;font:600 15px Fredoka,Nunito,sans-serif;text-align:left;min-height:48px}
+.bubble::before{content:"";position:absolute;top:-8px;left:50%;margin-left:-8px;border:8px solid transparent;border-top:0;border-bottom-color:var(--night)}
+.bubble .cur{display:inline-block;width:2px;height:1em;background:var(--mint);vertical-align:-2px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* links */
+.group{margin-top:4px}
+.group h2{margin:0 0 10px 6px;font:600 15px Fredoka,Nunito,sans-serif;letter-spacing:.08em;text-transform:lowercase;color:var(--brown-l)}
+.links{display:grid;gap:10px}
+.lk{display:flex;align-items:center;gap:14px;padding:12px 16px 12px 12px;border-radius:18px;background:var(--card);box-shadow:var(--shadow);text-decoration:none;border:2px solid #fff;transition:transform .15s ease,box-shadow .15s ease,border-color .15s}
+.lk:hover,.lk:focus-visible{transform:translateY(-2px) rotate(-.4deg);border-color:var(--c,var(--mint));box-shadow:0 14px 28px -12px rgba(90,58,38,.35);outline:none}
+.lk .ic{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:700 20px Fredoka,sans-serif;color:#fff;background:var(--c,var(--mint))}
+.lk .tx{flex:1;min-width:0}
+.lk b{display:block;font:600 17px Fredoka,Nunito,sans-serif;color:var(--brown)}
+.lk span{display:block;font-size:13.5px;color:var(--brown-l);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lk .ar{flex:none;color:var(--brown-l);font:700 18px Fredoka,sans-serif;transition:transform .15s}
+.lk:hover .ar{transform:translateX(3px)}
+.right{display:grid;gap:22px}
+
+/* workshop */
+.shop{background:linear-gradient(180deg,var(--night) 0%,var(--night2) 100%);border-radius:28px;padding:22px 18px 18px;color:#e9fff8;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.shop h2{margin:0;font:700 24px Fredoka,Nunito,sans-serif;color:#fff}
+.shop > p{margin:4px 0 16px;color:#b9d6cf;font-size:15px}
+.props{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.prop{background:rgba(255,255,255,.04);border:1px solid rgba(127,220,196,.18);border-radius:18px;padding:10px 10px 12px;text-align:center;transition:transform .2s ease,background .2s}
+.prop:hover{transform:translateY(-3px);background:rgba(127,220,196,.08)}
+.prop img{width:100%;aspect-ratio:1/1;object-fit:contain;filter:drop-shadow(0 10px 16px rgba(0,0,0,.45))}
+.prop b{display:block;margin-top:6px;font:600 15px Fredoka,sans-serif;color:#fff}
+.prop span{display:block;font-size:12.5px;color:#9fc3ba}
+.about{background:var(--card);border-radius:28px;padding:22px;box-shadow:var(--shadow);border:3px solid #fff}
+.about h2{margin:0 0 6px;font:700 22px Fredoka,Nunito,sans-serif}
+.about p{margin:8px 0 0;color:var(--brown-l)}
+.about .lockup{width:min(320px,80%);margin:16px auto 0}
+footer{position:relative;z-index:1;text-align:center;padding:0 16px 34px;color:var(--brown-l);font-size:13.5px}
+footer b{font-family:Fredoka,sans-serif;color:var(--brown)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.sky i{opacity:.6}}
+</style>
+</head>
+<body>
+<div class="sky" id="sky" aria-hidden="true"></div>
+
+<div class="page">
+  <div class="left">
+    <div class="profile">
+      <div class="banner" aria-hidden="true">
+        <b style="left:8%;top:22%;font-size:18px">✦</b><b style="left:24%;top:58%;font-size:12px;color:#7fdcc4;animation-delay:.8s">✦</b>
+        <b style="left:70%;top:20%;font-size:14px;color:#f5c66b;animation-delay:1.4s">✦</b><b style="left:86%;top:55%;font-size:20px;animation-delay:2s">✦</b>
+        <b style="left:52%;top:12%;font-size:10px;color:#7fdcc4;animation-delay:2.6s">✦</b>
+      </div>
+      <div class="who">
+        <img class="avatar" id="avatar" src="assets/mark.webp" width="148" height="133" alt="Lahmu: a smiling cartoon goat with mint hair and headphones">
+        <h1>Lahmu <span class="spark" aria-hidden="true">✦</span></h1>
+        <p class="handle">@bahlahmut</p>
+        <p class="bio">shy mint-haired goat boy 🐐 i make cute art and build weird things in the workshop… custom models, trained at home ✦</p>
+        <div class="tags"><span>character art</span><span>ai art, made at home</span><span>workshop builds</span></div>
+        <div class="bubble" aria-live="polite"><span id="say">oh hi! need help finding something?~</span><span class="cur" aria-hidden="true"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="right">
+    <div class="group">
+      <h2>✦ find me</h2>
+      <div class="links">
+        <a class="lk" style="--c:#2b2b2b" href="https://x.com/bahlahmut" rel="me noopener"><span class="ic">𝕏</span><span class="tx"><b>X</b><span>@bahlahmut</span></span><span class="ar">→</span></a>
+        <a class="lk" style="--c:#3a8ef0" href="https://bsky.app/profile/lah-mu.bsky.social" rel="me noopener"><span class="ic">🦋</span><span class="tx"><b>Bluesky</b><span>@lah-mu.bsky.social</span></span><span class="ar">→</span></a>
+        <a class="lk" style="--c:#e1567c" href="https://www.instagram.com/lahmu._/" rel="me noopener"><span class="ic">📷</span><span class="tx"><b>Instagram</b><span>@lahmu._</span></span><span class="ar">→</span></a>
+        <a class="lk" style="--c:#3b3b3b" href="https://www.threads.net/@lahmu._" rel="me noopener"><span class="ic">@</span><span class="tx"><b>Threads</b><span>@lahmu._</span></span><span class="ar">→</span></a>
+        <a class="lk" style="--c:#3aa66e" href="https://www.deviantart.com/lah-mu" rel="me noopener"><span class="ic">🎨</span><span class="tx"><b>DeviantArt</b><span>lah-mu · the art portfolio</span></span><span class="ar">→</span></a>
+      </div>
+    </div>
+    <div class="group">
+      <h2>✦ support the workshop</h2>
+      <div class="links">
+        <a class="lk" style="--c:#f96854" href="https://www.patreon.com/c/Lahmu_" rel="me noopener"><span class="ic">♥</span><span class="tx"><b>Patreon</b><span>build logs, workflows &amp; early art</span></span><span class="ar">→</span></a>
+        <a class="lk" style="--c:#29abe0" href="https://ko-fi.com/lahmu_" rel="me noopener"><span class="ic">☕</span><span class="tx"><b>Ko-fi</b><span>buy me a bubble tea~</span></span><span class="ar">→</span></a>
+      </div>
+    </div>
+    <div class="group">
+      <h2>✦ play</h2>
+      <div class="links">
+        <a class="lk" style="--c:#fa5c5c" href="https://lah-mu.itch.io" rel="me noopener"><span class="ic">🕹</span><span class="tx"><b>itch.io</b><span>lah-mu.itch.io</span></span><span class="ar">→</span></a>
+      </div>
+    </div>
+
+    <section class="shop" aria-labelledby="shop-h">
+      <h2 id="shop-h">the workshop</h2>
+      <p>where everything gets made, mostly late at night…</p>
+      <div class="props">
+        <div class="prop"><img src="assets/workbench.webp" alt="A cluttered electronics workbench with glowing screens" loading="lazy"><b>the bench</b><span>half-finished builds</span></div>
+        <div class="prop"><img src="assets/tool_wall.webp" alt="A pegboard wall of tools" loading="lazy"><b>tool wall</b><span>everything has a place (in theory)</span></div>
+        <div class="prop"><img src="assets/easel.webp" alt="An easel with a sketch in warm lamplight" loading="lazy"><b>the easel</b><span>sketches before the renders</span></div>
+        <div class="prop"><img src="assets/blueprint.webp" alt="Blueprints and a small mechanical model on a desk" loading="lazy"><b>blueprints</b><span>belt drives, very quiet ones</span></div>
+      </div>
+    </section>
+
+    <section class="about" aria-labelledby="about-h">
+      <h2 id="about-h">about lahmu</h2>
+      <p>i build things, mostly. ai art workflows, hardware projects, and creature designs that definitely didn't need this many iterations… but here we are.</p>
+      <p>all the art is made on my own machine with models i train myself, and every piece carries the LAHMU Studio mark ✦ if you want to know how something works, just ask. i probably can't stop talking about it anyway…</p>
+      <img class="lockup" src="assets/lockup.webp" alt="LAHMU Studio logo" loading="lazy">
+    </section>
+  </div>
+</div>
+
+<footer><b>LAHMU ✦ STUDIO</b> · made at home · lahmu.live</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // sparkles in the sky
+  var sky = document.getElementById("sky"), cols = ["#f4a6cd","#7fdcc4","#f5c66b","#ffffff"];
+  for (var i = 0; i < 26; i++) {
+    var s = document.createElement("i");
+    s.textContent = "✦";
+    s.style.left = (Math.random() * 100) + "%";
+    s.style.top = (Math.random() * 100) + "%";
+    s.style.fontSize = (8 + Math.random() * 16) + "px";
+    s.style.color = cols[i % cols.length];
+    s.style.animationDelay = (Math.random() * 4) + "s";
+    s.style.animationDuration = (3 + Math.random() * 3) + "s";
+    sky.appendChild(s);
+  }
+  // lahmu talks
+  var lines = ["oh hi! need help finding something?~", "the art lives on deviantart… mostly", "build logs are on patreon if you're curious", "tap me for a boop…", "i should be sleeping. i'm soldering instead…"];
+  var say = document.getElementById("say"), k = 0, busy = false;
+  function type(t){
+    if (reduce) { say.textContent = t; return; }
+    busy = true; say.textContent = ""; var j = 0;
+    (function step(){ say.textContent = t.slice(0, ++j); if (j < t.length) setTimeout(step, 28); else busy = false; })();
+  }
+  setInterval(function(){ if (!busy && !document.hidden) { k = (k + 1) % lines.length; type(lines[k]); } }, 6500);
+  // boop
+  var av = document.getElementById("avatar");
+  av.addEventListener("click", function(){
+    av.classList.remove("boop"); void av.offsetWidth; av.classList.add("boop");
+    if (!busy) type(["eep!","h-hey…","*happy goat noises*","boop received ✦"][Math.floor(Math.random()*4)]);
+  });
+  av.addEventListener("animationend", function(e){ if (e.animationName === "boop") av.classList.remove("boop"); });
+})();
+</script>
+</body>
+</html>
