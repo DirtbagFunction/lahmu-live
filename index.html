@@ -7,85 +7,145 @@
 <meta name="description" content="Lahmu: a shy mint-haired goat boy who makes cute art and builds weird things in the workshop. All the links in one place.">
 <meta property="og:title" content="Lahmu ✦ Studio">
 <meta property="og:description" content="shy goat boy 🐐 cute art + weird builds in the workshop. find me everywhere ✦">
-<meta property="og:image" content="https://lahmu.live/assets/og.png">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://lahmu.live/assets/home-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lahmu: cute art + weird builds">
 <meta property="og:url" content="https://lahmu.live/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#d7f3e6">
 <link rel="icon" href="assets/mark.webp" type="image/webp">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="canonical" href="https://lahmu.live/">
+<link rel="preload" href="assets/fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:Fredoka;font-weight:500 700;font-display:swap;src:url(assets/fonts/fredoka.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:500 800;font-display:swap;src:url(assets/fonts/nunito.woff2) format("woff2")}
 :root{
-  --mint:#7fdcc4; --mint-d:#2f9c82; --mint-l:#d7f3e6; --pink:#f4a6cd; --pink-d:#d96aa3; --cream:#fbeedd;
-  --brown:#5a3a26; --brown-l:#8a6a55; --gold:#f5c66b; --card:#ffffff; --night:#1a2332; --night2:#0f1726;
+  --mint:#7fdcc4; --mint-d:#1d7460; --mint-l:#d7f3e6; --pink:#f4a6cd; --pink-d:#b03f79; --pink-l:#fbe4ef; --cream:#fbeedd;
+  --brown:#5a3a26; --brown-l:#7d5f4b; --gold:#f5c66b; --gold-d:#8a5f10; --gold-l:#fcf0d6; --card:#fff; --night:#1a2332; --night2:#0f1726;
   --shadow:0 10px 30px -12px rgba(90,58,38,.28), 0 2px 0 rgba(90,58,38,.06);
+  --spring:cubic-bezier(.3,1.7,.5,1);
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;background:var(--cream)}
-body{margin:0;min-height:100vh;color:var(--brown);font:16px/1.55 Nunito,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(180deg,var(--mint-l) 0%,#e9f6ee 45%,var(--cream) 100%);overflow-x:hidden}
+body{margin:0;min-height:100vh;color:var(--brown);font:500 16px/1.5 Nunito,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(180deg,var(--mint-l) 0%,#e9f6ee 45%,var(--cream) 100%);overflow-x:hidden}
 a{color:inherit}
-img{display:block;max-width:100%}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--mint-d);outline-offset:3px}
 .sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.sky i{position:absolute;font-style:normal;line-height:1;animation:twinkle 4s ease-in-out infinite;opacity:.0}
+.sky i{position:absolute;font-style:normal;line-height:1;animation:twinkle 4s ease-in-out infinite;opacity:0}
 @keyframes twinkle{0%,100%{opacity:0;transform:scale(.6) rotate(0)}50%{opacity:.9;transform:scale(1) rotate(20deg)}}
-.page{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:22px 16px 40px;display:grid;gap:22px}
-@media(min-width:900px){.page{grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:36px;padding:40px 28px 56px;align-items:start}.left{position:sticky;top:28px}}
+.page{position:relative;z-index:1;max-width:1220px;margin:0 auto;padding:12px 12px 28px;display:grid;gap:16px}
+.page>*{min-width:0}
 
 /* profile card */
 .profile{background:var(--card);border-radius:28px;box-shadow:var(--shadow);overflow:hidden;border:3px solid #fff}
-.banner{height:120px;background:linear-gradient(120deg,var(--mint-l),#f6e3ee 60%,var(--cream));position:relative;overflow:hidden}
-.banner b{position:absolute;font-weight:400;color:var(--pink);animation:twinkle 3.2s ease-in-out infinite}
-.who{padding:0 22px 22px;text-align:center;margin-top:-74px;position:relative}
-.avatar{width:148px;height:auto;margin:0 auto;filter:drop-shadow(0 8px 14px rgba(90,58,38,.25));animation:bob 3.6s ease-in-out infinite;transform-origin:50% 90%;cursor:pointer}
-@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
+.banner{background:linear-gradient(120deg,var(--mint-l),#f6e3ee 60%,var(--cream));position:relative;overflow:hidden;padding:14px 20px 26px}
+.banner>b{position:absolute;font-weight:400;color:var(--pink);animation:twinkle 3.2s ease-in-out infinite}
+h1{margin:0;position:relative;width:min(300px,84%);margin-inline:auto;animation:pop .6s var(--spring) backwards}
+h1 img{width:100%}
+/* a light sweep that only shows on the letters */
+h1::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.5) 50%,transparent 58%) no-repeat 0 0/300% 100%;-webkit-mask:url(assets/home-title.webp) center/100% 100% no-repeat;mask:url(assets/home-title.webp) center/100% 100% no-repeat;animation:sweep 7s ease-in-out 1s infinite backwards}
+@keyframes sweep{0%{background-position:100% 0}28%,100%{background-position:0 0}}
+@keyframes pop{from{transform:scale(.86) rotate(-2deg)}}
+.who{padding:0 16px 16px;position:relative;display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:12px;align-items:center}
+.avatar{appearance:none;border:0;background:none;padding:0;width:104px;margin-top:-26px;cursor:pointer;border-radius:40px;animation:bob 3.6s ease-in-out infinite;transform-origin:50% 90%;-webkit-tap-highlight-color:transparent}
+.avatar img{width:100%;filter:drop-shadow(0 6px 10px rgba(90,58,38,.25));transition:transform .3s var(--spring)}
+.avatar:hover img{transform:scale(1.07) rotate(-4deg)}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
 .avatar.boop{animation:boop .5s ease}
-@keyframes boop{0%{transform:scale(1)}30%{transform:scale(1.12,.9)}60%{transform:scale(.95,1.06)}100%{transform:scale(1)}}
-h1{margin:10px 0 0;font:700 40px/1.05 Fredoka,Nunito,sans-serif;color:var(--brown);letter-spacing:.01em}
-h1 .spark{color:var(--gold);display:inline-block;animation:spin 6s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.handle{margin:4px 0 0;font:700 15px Nunito,sans-serif;color:var(--mint-d)}
-.bio{margin:12px auto 0;max-width:380px;font-size:16.5px;color:var(--brown-l)}
-.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:14px}
-.tags span{font:700 12.5px Nunito,sans-serif;padding:5px 10px;border-radius:999px;background:var(--mint-l);color:var(--mint-d)}
-.tags span:nth-child(2){background:#fbe4ef;color:var(--pink-d)}
-.tags span:nth-child(3){background:#fcf0d6;color:#a8781f}
-.bubble{position:relative;margin:18px auto 0;max-width:330px;background:var(--night);color:#e9fff8;border-radius:18px;padding:12px 16px;font:600 15px Fredoka,Nunito,sans-serif;text-align:left;min-height:48px}
-.bubble::before{content:"";position:absolute;top:-8px;left:50%;margin-left:-8px;border:8px solid transparent;border-top:0;border-bottom-color:var(--night)}
+@keyframes boop{0%{transform:scale(1)}30%{transform:scale(1.14,.88)}60%{transform:scale(.94,1.08)}100%{transform:scale(1)}}
+.bubble{position:relative;background:var(--night);color:#e9fff8;border-radius:16px;padding:9px 13px;font:600 14.5px/1.35 Fredoka,Nunito,sans-serif;min-height:58px;display:flex;align-items:center;margin-top:10px}
+.bubble::before{content:"";position:absolute;left:-8px;top:50%;margin-top:-8px;border:8px solid transparent;border-left:0;border-right-color:var(--night)}
 .bubble .cur{display:inline-block;width:2px;height:1em;background:var(--mint);vertical-align:-2px;margin-left:2px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
+.bio{grid-column:1/-1;margin:10px 0 0;font-size:15.5px;line-height:1.42;color:var(--brown-l)}
+.bio b{font-weight:800;color:var(--mint-d)}
+.facts{grid-column:1/-1;display:grid;gap:6px;margin:12px 0 0}
+.facts div{display:grid;grid-template-columns:78px minmax(0,1fr);align-items:baseline;gap:8px;padding:6px 12px;border-radius:12px;background:var(--mint-l);--t:var(--mint-d)}
+.facts div:nth-child(2){background:var(--pink-l);--t:var(--pink-d)}
+.facts div:nth-child(3){background:var(--gold-l);--t:var(--gold-d)}
+.facts dt{font:600 13.5px Fredoka,Nunito,sans-serif;color:var(--t)}
+.facts dd{margin:0;font-weight:700;font-size:14px;line-height:1.35}
+.facts a{color:var(--t);font-weight:800;text-underline-offset:3px}
 
 /* links */
-.group{margin-top:4px}
-.group h2{margin:0 0 10px 6px;font:600 15px Fredoka,Nunito,sans-serif;letter-spacing:.08em;text-transform:lowercase;color:var(--brown-l)}
-.links{display:grid;gap:10px}
-.lk{display:flex;align-items:center;gap:14px;padding:12px 16px 12px 12px;border-radius:18px;background:var(--card);box-shadow:var(--shadow);text-decoration:none;border:2px solid #fff;transition:transform .15s ease,box-shadow .15s ease,border-color .15s}
-.lk:hover,.lk:focus-visible{transform:translateY(-2px) rotate(-.4deg);border-color:var(--c,var(--mint));box-shadow:0 14px 28px -12px rgba(90,58,38,.35);outline:none}
-.lk .ic{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:700 20px Fredoka,sans-serif;color:#fff;background:var(--c,var(--mint))}
-.lk .tx{flex:1;min-width:0}
-.lk b{display:block;font:600 17px Fredoka,Nunito,sans-serif;color:var(--brown)}
-.lk span{display:block;font-size:13.5px;color:var(--brown-l);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lk .ar{flex:none;color:var(--brown-l);font:700 18px Fredoka,sans-serif;transition:transform .15s}
-.lk:hover .ar{transform:translateX(3px)}
-.right{display:grid;gap:22px}
+.right{display:grid;gap:14px;align-content:start}
+.group h2{margin:0 0 7px 6px;font:600 15px Fredoka,Nunito,sans-serif;letter-spacing:.06em;color:var(--brown-l)}
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.wide{grid-column:1/-1}
+.lk{position:relative;overflow:hidden;display:grid;align-content:start;grid-template-columns:34px minmax(0,1fr);align-items:center;column-gap:10px;padding:9px 10px;border-radius:18px;background:var(--card);box-shadow:var(--shadow);text-decoration:none;border:2px solid #fff;transition:transform .28s var(--spring),box-shadow .2s ease,border-color .2s}
+.lk::before{content:"";position:absolute;inset:0;background:var(--c);opacity:.13;transform:translateX(-101%);transition:transform .35s ease}
+.lk>*{position:relative}
+.lk .ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font:700 17px Fredoka,sans-serif;color:#fff;background:var(--c);transition:transform .3s var(--spring)}
+.lk .tx{display:contents}
+.lk b{font:600 16.5px/1.2 Fredoka,Nunito,sans-serif;color:var(--brown)}
+.lk .tx span{grid-column:1/-1;margin-top:5px;font-size:13px;line-height:1.3;font-weight:600;color:var(--brown-l);overflow-wrap:anywhere}
+.lk .ar{display:none;color:var(--brown-l);font:700 18px Fredoka,sans-serif;transition:transform .25s var(--spring)}
+.lk:hover,.lk:focus-visible{transform:translateY(-4px) rotate(-.6deg);border-color:var(--c);box-shadow:0 18px 30px -14px rgba(90,58,38,.45)}
+.lk:nth-child(even):hover{transform:translateY(-4px) rotate(.6deg)}
+.lk:hover::before,.lk:focus-visible::before{transform:none}
+.lk:hover .ic{transform:rotate(-10deg) scale(1.14)}
+.lk:hover .ar{transform:translateX(4px)}
+.lk:active{transform:scale(.98)}
 
 /* workshop */
-.shop{background:linear-gradient(180deg,var(--night) 0%,var(--night2) 100%);border-radius:28px;padding:22px 18px 18px;color:#e9fff8;box-shadow:var(--shadow);position:relative;overflow:hidden}
-.shop h2{margin:0;font:700 24px Fredoka,Nunito,sans-serif;color:#fff}
-.shop > p{margin:4px 0 16px;color:#b9d6cf;font-size:15px}
-.props{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.prop{background:rgba(255,255,255,.04);border:1px solid rgba(127,220,196,.18);border-radius:18px;padding:10px 10px 12px;text-align:center;transition:transform .2s ease,background .2s}
-.prop:hover{transform:translateY(-3px);background:rgba(127,220,196,.08)}
-.prop img{width:100%;aspect-ratio:1/1;object-fit:contain;filter:drop-shadow(0 10px 16px rgba(0,0,0,.45))}
-.prop b{display:block;margin-top:6px;font:600 15px Fredoka,sans-serif;color:#fff}
-.prop span{display:block;font-size:12.5px;color:#9fc3ba}
-.about{background:var(--card);border-radius:28px;padding:22px;box-shadow:var(--shadow);border:3px solid #fff}
-.about h2{margin:0 0 6px;font:700 22px Fredoka,Nunito,sans-serif}
+.shop{background:linear-gradient(180deg,var(--night),var(--night2));border-radius:28px;padding:20px 10px 10px;color:#e9fff8;box-shadow:var(--shadow);overflow:hidden}
+.shop h2{margin:0 8px;font:700 25px/1.2 Fredoka,Nunito,sans-serif;color:#fff}
+.shop>p{margin:4px 8px 14px;color:#b9d6cf;font-size:15px}
+.props{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.prop{background:radial-gradient(circle at 50% 42%,rgba(127,220,196,.17),rgba(255,255,255,.035) 68%);border:1px solid rgba(127,220,196,.2);border-radius:18px;padding:4px 4px 12px;text-align:center;transition:transform .3s var(--spring),border-color .2s}
+.prop img{width:100%;aspect-ratio:1/1;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45));transition:transform .4s var(--spring)}
+.prop:hover{transform:translateY(-4px);border-color:var(--mint)}
+.prop:hover img{transform:scale(1.07) rotate(-2deg)}
+.prop:nth-child(even):hover img{transform:scale(1.07) rotate(2deg)}
+.prop b{display:block;margin-top:6px;font:600 17px Fredoka,sans-serif;color:#fff}
+.prop span{display:block;padding:0 4px;font-size:13px;line-height:1.35;color:#a9cbc2}
+
+.about{background:var(--card);border-radius:28px;padding:20px;box-shadow:var(--shadow);border:3px solid #fff}
+.about h2{margin:0 0 6px;font:700 24px/1.2 Fredoka,Nunito,sans-serif}
 .about p{margin:8px 0 0;color:var(--brown-l)}
-.about .lockup{width:min(320px,80%);margin:16px auto 0}
-footer{position:relative;z-index:1;text-align:center;padding:0 16px 34px;color:var(--brown-l);font-size:13.5px}
+.about .lockup{width:min(320px,80%);margin:16px auto 0;transition:transform .35s var(--spring)}
+.about .lockup:hover{transform:rotate(-2deg) scale(1.04)}
+footer{position:relative;z-index:1;text-align:center;padding:0 16px 30px;color:var(--brown-l);font-size:13.5px}
 footer b{font-family:Fredoka,sans-serif;color:var(--brown)}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.sky i{opacity:.6}}
+
+@media(min-width:600px){
+  .page{padding:22px 20px 36px;gap:22px}
+  .lk{grid-template-columns:44px minmax(0,1fr) auto;align-content:center;padding:12px 16px 12px 12px;column-gap:13px}
+  .lk .ic{width:44px;height:44px;border-radius:14px;font-size:20px}
+  .lk .tx{display:block}
+  .lk b,.lk .tx span{display:block}
+  .lk .tx span{margin-top:0;font-size:13.5px}
+  .lk .ar{display:block}
+  .links{gap:10px}
+  .shop{padding:26px 22px 22px}
+  .shop h2,.shop>p{margin-inline:4px}
+  .props{gap:12px}
+  .about{padding:28px}
+}
+@media(min-width:760px){
+  .props{grid-template-columns:repeat(4,1fr)}
+  .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,340px);gap:12px 40px;align-items:center}
+  .about .lockup{width:100%;margin:0}
+}
+@media(min-width:960px){
+  .page{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:28px;padding:32px 28px 40px}
+  .shop,.about{grid-column:1/-1}
+  .profile{height:100%;display:flex;flex-direction:column}
+  .banner{padding:20px 24px 34px;flex:1;display:grid;place-items:center}
+  h1{width:min(400px,86%)}
+  .who{grid-template-columns:140px minmax(0,1fr);padding:0 24px 24px;column-gap:18px}
+  .avatar{width:140px;margin-top:-34px}
+  .bubble{font-size:16px;min-height:62px;padding:11px 16px}
+  .bio{font-size:16.5px}
+  .right{gap:18px;align-content:space-between}
+  .prop b{font-size:19px}.prop span{font-size:14px}
+  .about p{font-size:16.5px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.sky i{opacity:.6}h1::after{display:none}}
 </style>
 </head>
 <body>
@@ -94,18 +154,21 @@ footer b{font-family:Fredoka,sans-serif;color:var(--brown)}
 <div class="page">
   <div class="left">
     <div class="profile">
-      <div class="banner" aria-hidden="true">
-        <b style="left:8%;top:22%;font-size:18px">✦</b><b style="left:24%;top:58%;font-size:12px;color:#7fdcc4;animation-delay:.8s">✦</b>
-        <b style="left:70%;top:20%;font-size:14px;color:#f5c66b;animation-delay:1.4s">✦</b><b style="left:86%;top:55%;font-size:20px;animation-delay:2s">✦</b>
-        <b style="left:52%;top:12%;font-size:10px;color:#7fdcc4;animation-delay:2.6s">✦</b>
+      <div class="banner">
+        <b aria-hidden="true" style="left:8%;top:22%;font-size:18px">✦</b><b aria-hidden="true" style="left:24%;top:58%;font-size:12px;color:#7fdcc4;animation-delay:.8s">✦</b>
+        <b aria-hidden="true" style="left:70%;top:20%;font-size:14px;color:#f5c66b;animation-delay:1.4s">✦</b><b aria-hidden="true" style="left:86%;top:55%;font-size:20px;animation-delay:2s">✦</b>
+        <b aria-hidden="true" style="left:52%;top:12%;font-size:10px;color:#7fdcc4;animation-delay:2.6s">✦</b>
+        <h1><img src="assets/home-title.webp" width="1200" height="455" fetchpriority="high" alt="Lahmu: cute art + weird builds"></h1>
       </div>
       <div class="who">
-        <img class="avatar" id="avatar" src="assets/mark.webp" width="148" height="133" alt="Lahmu: a smiling cartoon goat with mint hair and headphones">
-        <h1>Lahmu <span class="spark" aria-hidden="true">✦</span></h1>
-        <p class="handle">@bahlahmut</p>
-        <p class="bio">shy mint-haired goat boy 🐐 i make cute art and build weird things in the workshop… custom models, trained at home ✦</p>
-        <div class="tags"><span>character art</span><span>ai art, made at home</span><span>workshop builds</span></div>
-        <div class="bubble" aria-live="polite"><span id="say">oh hi! need help finding something?~</span><span class="cur" aria-hidden="true"></span></div>
+        <button class="avatar" id="avatar" type="button" title="boop"><img src="assets/mark.webp" width="440" height="396" alt="Lahmu: a smiling cartoon goat with mint hair and headphones"></button>
+        <div class="bubble"><span><span id="say">oh hi! need help finding something?~</span><span class="cur" aria-hidden="true"></span></span></div>
+        <p class="bio"><b>@bahlahmut</b> · shy mint-haired goat boy 🐐 i make cute art and build weird things in the workshop… custom models, trained at home ✦</p>
+        <dl class="facts" aria-label="quick facts">
+          <div><dt>what</dt><dd>character art + workshop builds</dd></div>
+          <div><dt>made how</dt><dd>ai art, made at home with models i train myself</dd></div>
+          <div><dt>start here</dt><dd><a href="https://www.deviantart.com/lah-mu" rel="me noopener">art on DeviantArt</a> · <a href="https://www.patreon.com/c/Lahmu_" rel="me noopener">build logs on Patreon</a></dd></div>
+        </dl>
       </div>
     </div>
   </div>
@@ -118,7 +181,7 @@ footer b{font-family:Fredoka,sans-serif;color:var(--brown)}
         <a class="lk" style="--c:#3a8ef0" href="https://bsky.app/profile/lah-mu.bsky.social" rel="me noopener"><span class="ic">🦋</span><span class="tx"><b>Bluesky</b><span>@lah-mu.bsky.social</span></span><span class="ar">→</span></a>
         <a class="lk" style="--c:#e1567c" href="https://www.instagram.com/lahmu._/" rel="me noopener"><span class="ic">📷</span><span class="tx"><b>Instagram</b><span>@lahmu._</span></span><span class="ar">→</span></a>
         <a class="lk" style="--c:#3b3b3b" href="https://www.threads.net/@lahmu._" rel="me noopener"><span class="ic">@</span><span class="tx"><b>Threads</b><span>@lahmu._</span></span><span class="ar">→</span></a>
-        <a class="lk" style="--c:#3aa66e" href="https://www.deviantart.com/lah-mu" rel="me noopener"><span class="ic">🎨</span><span class="tx"><b>DeviantArt</b><span>lah-mu · the art portfolio</span></span><span class="ar">→</span></a>
+        <a class="lk wide" style="--c:#3aa66e" href="https://www.deviantart.com/lah-mu" rel="me noopener"><span class="ic">🎨</span><span class="tx"><b>DeviantArt</b><span>lah-mu · the art portfolio</span></span><span class="ar">→</span></a>
       </div>
     </div>
     <div class="group">
@@ -131,28 +194,29 @@ footer b{font-family:Fredoka,sans-serif;color:var(--brown)}
     <div class="group">
       <h2>✦ play</h2>
       <div class="links">
-        <a class="lk" style="--c:#fa5c5c" href="https://lah-mu.itch.io" rel="me noopener"><span class="ic">🕹</span><span class="tx"><b>itch.io</b><span>lah-mu.itch.io</span></span><span class="ar">→</span></a>
+        <a class="lk wide" style="--c:#fa5c5c" href="https://lah-mu.itch.io" rel="me noopener"><span class="ic">🎮</span><span class="tx"><b>itch.io</b><span>lah-mu.itch.io</span></span><span class="ar">→</span></a>
       </div>
     </div>
+
+  </div>
 
     <section class="shop" aria-labelledby="shop-h">
       <h2 id="shop-h">the workshop</h2>
       <p>where everything gets made, mostly late at night…</p>
       <div class="props">
-        <div class="prop"><img src="assets/workbench.webp" alt="A cluttered electronics workbench with glowing screens" loading="lazy"><b>the bench</b><span>half-finished builds</span></div>
-        <div class="prop"><img src="assets/tool_wall.webp" alt="A pegboard wall of tools" loading="lazy"><b>tool wall</b><span>everything has a place (in theory)</span></div>
-        <div class="prop"><img src="assets/easel.webp" alt="An easel with a sketch in warm lamplight" loading="lazy"><b>the easel</b><span>sketches before the renders</span></div>
-        <div class="prop"><img src="assets/blueprint.webp" alt="Blueprints and a small mechanical model on a desk" loading="lazy"><b>blueprints</b><span>belt drives, very quiet ones</span></div>
+        <div class="prop"><img src="assets/workbench.webp" width="640" height="480" alt="A cluttered electronics workbench with glowing screens" loading="lazy"><b>the bench</b><span>half-finished builds</span></div>
+        <div class="prop"><img src="assets/tool_wall.webp" width="640" height="640" alt="A worn wooden workbench crowded with tools" loading="lazy"><b>tool wall</b><span>everything has a place (in theory)</span></div>
+        <div class="prop"><img src="assets/easel.webp" width="640" height="640" alt="An easel with a sketch in warm lamplight" loading="lazy"><b>the easel</b><span>sketches before the renders</span></div>
+        <div class="prop"><img src="assets/blueprint.webp" width="640" height="640" alt="Blueprints and a small mechanical model on a desk" loading="lazy"><b>blueprints</b><span>belt drives, very quiet ones</span></div>
       </div>
     </section>
 
     <section class="about" aria-labelledby="about-h">
-      <h2 id="about-h">about lahmu</h2>
+      <div><h2 id="about-h">about lahmu</h2>
       <p>i build things, mostly. ai art workflows, hardware projects, and creature designs that definitely didn't need this many iterations… but here we are.</p>
-      <p>all the art is made on my own machine with models i train myself, and every piece carries the LAHMU Studio mark ✦ if you want to know how something works, just ask. i probably can't stop talking about it anyway…</p>
-      <img class="lockup" src="assets/lockup.webp" alt="LAHMU Studio logo" loading="lazy">
+      <p>all the art is made on my own machine with models i train myself, and every piece carries the LAHMU Studio mark ✦ if you want to know how something works, just ask. i probably can't stop talking about it anyway…</p></div>
+      <img class="lockup" src="assets/lockup.webp" width="900" height="275" alt="LAHMU Studio logo" loading="lazy">
     </section>
-  </div>
 </div>
 
 <footer><b>LAHMU ✦ STUDIO</b> · made at home · lahmu.live</footer>
